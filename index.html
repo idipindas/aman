@@ -1,0 +1,3056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMAN.AI - Medical Review</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0066FF;
+            --primary-light: #E8F1FF;
+            --danger: #DC2626;
+            --danger-light: #FEF2F2;
+            --danger-border: #FECACA;
+            --warning: #F59E0B;
+            --warning-light: #FFFBEB;
+            --success: #10B981;
+                        --bullot: #707070;
+
+            --success-light: #ECFDF5;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-400: #9CA3AF;
+            --gray-500: #6B7280;
+            --gray-600: #4B5563;
+            --gray-700: #374151;
+            --gray-800: #1F2937;
+            --gray-900: #111827;
+            --white: #FFFFFF;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+            --radius: 10px;
+            --radius-sm: 6px;
+            --radius-lg: 14px;
+            
+            /* Apple Intelligence Rainbow Colors */
+          /* Apple Intelligence Rainbow Colors - Pastel */
+--apple-red: #ff9a94;
+--apple-orange: #ffcc80;
+--apple-yellow: #ffe680;
+--apple-green: #86e89d;
+--apple-teal: #a5e1fd;
+--apple-blue: #66b3ff;
+--apple-indigo: #9d9bef;
+--apple-purple: #d9a6f2;
+--apple-pink: #ff8fa3;
+        }
+        
+        /* Apple Intelligence Animated Border - Conic Gradient Rotation */
+        @keyframes apple-ai-rotate {
+            0% { --angle: 0deg; }
+            100% { --angle: 360deg; }
+        }
+        
+        @keyframes apple-border-spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes apple-glow-pulse {
+            0%, 100% { opacity: 0.6; filter: blur(15px); }
+            50% { opacity: 0.8; filter: blur(20px); }
+        }
+        
+        @keyframes apple-shimmer-wave {
+            0% { transform: translateX(-100%) skewX(-15deg); }
+            100% { transform: translateX(200%) skewX(-15deg); }
+        }
+        
+        @keyframes apple-badge-glow {
+            0%, 100% { box-shadow: 0 0 8px rgba(88, 86, 214, 0.4); }
+            50% { box-shadow: 0 0 16px rgba(88, 86, 214, 0.6), 0 0 24px rgba(175, 82, 222, 0.3); }
+        }
+        
+        @keyframes gradient-flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* AI Generated Content Wrapper - Apple Style */
+        .ai-generated-wrapper {
+            position: relative;
+            border-radius: var(--radius-lg);
+            padding: 2.5px;
+            background: linear-gradient(
+                90deg,
+                var(--apple-red),
+                var(--apple-orange),
+                var(--apple-yellow),
+                var(--apple-green),
+                var(--apple-teal),
+                var(--apple-blue),
+                var(--apple-indigo),
+                var(--apple-purple),
+                var(--apple-pink),
+                var(--apple-red)
+            );
+            background-size: 400% 100%;
+            animation: gradient-flow 8s linear infinite;
+        }
+        
+        /* Glowing aura behind the border */
+        .ai-generated-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            border-radius: calc(var(--radius-lg) + 4px);
+            background: linear-gradient(
+                90deg,
+                var(--apple-red),
+                var(--apple-orange),
+                var(--apple-yellow),
+                var(--apple-green),
+                var(--apple-teal),
+                var(--apple-blue),
+                var(--apple-indigo),
+                var(--apple-purple),
+                var(--apple-pink),
+                var(--apple-red)
+            );
+            background-size: 400% 100%;
+            animation: gradient-flow 8s linear infinite, apple-glow-pulse 3s ease-in-out infinite;
+            z-index: -1;
+        }
+        
+        .ai-generated-inner {
+            background: var(--white);
+            border-radius: calc(var(--radius-lg) - 2px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Shimmer wave effect overlay */
+        .ai-generated-inner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.1),
+                rgba(255, 255, 255, 0.3),
+                rgba(255, 255, 255, 0.1),
+                transparent
+            );
+            animation: apple-shimmer-wave 4s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        /* Apple Style AI Badge */
+        .ai-indicator-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            background: linear-gradient(
+                135deg,
+                rgba(88, 86, 214, 0.15),
+                rgba(175, 82, 222, 0.15),
+                rgba(0, 122, 255, 0.15)
+            );
+            border: 1px solid transparent;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+            color: #5856d6;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+            animation: apple-badge-glow 3s ease-in-out infinite;
+        }
+        
+        .ai-indicator-badge::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            padding: 1px;
+            background: linear-gradient(
+                90deg,
+                var(--apple-blue),
+                var(--apple-indigo),
+                var(--apple-purple),
+                var(--apple-pink),
+                var(--apple-blue)
+            );
+            background-size: 300% 100%;
+            animation: gradient-flow 4s linear infinite;
+            -webkit-mask: 
+                linear-gradient(#fff 0 0) content-box, 
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+        
+        .ai-indicator-badge svg {
+            width: 12px;
+            height: 12px;
+        }
+        
+        /* Specific AI Section Styles */
+        .ai-fitness-banner-wrapper {
+            margin-bottom: 16px;
+        }
+        
+        .ai-fitness-banner-wrapper .fitness-banner {
+            margin-bottom: 0;
+            border-radius: calc(var(--radius-lg) - 2px);
+        }
+        
+        .ai-summary-wrapper .ai-summary {
+            margin-bottom: 0;
+            border: none;
+            box-shadow: none;
+        }
+        
+        .ai-conditions-wrapper {
+            margin-bottom: 16px;
+        }
+        
+        .ai-conditions-wrapper .conditions-grid {
+            margin-bottom: 0;
+        }
+        
+        .ai-insights-wrapper .section-card {
+            margin-bottom: 0;
+            border: none;
+            box-shadow: none;
+        }
+        
+        /* AI Section Header Enhancement */
+        .ai-section-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        
+        .ai-section-label .label-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+        
+        /* Corner sparkles - Apple style with rainbow colors */
+        .ai-corner-sparkle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            opacity: 0;
+        }
+        
+        @keyframes sparkle-appear {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        
+        .ai-corner-sparkle.top-left { 
+            top: 10px; left: 10px; 
+            background: var(--apple-blue);
+            animation: sparkle-appear 2.5s ease-in-out infinite;
+            animation-delay: 0s;
+        }
+        .ai-corner-sparkle.top-right { 
+            top: 10px; right: 10px; 
+            background: var(--apple-purple);
+            animation: sparkle-appear 2.5s ease-in-out infinite;
+            animation-delay: 0.6s;
+        }
+        .ai-corner-sparkle.bottom-left { 
+            bottom: 10px; left: 10px; 
+            background: var(--apple-green);
+            animation: sparkle-appear 2.5s ease-in-out infinite;
+            animation-delay: 1.2s;
+        }
+        .ai-corner-sparkle.bottom-right { 
+            bottom: 10px; right: 10px; 
+            background: var(--apple-orange);
+            animation: sparkle-appear 2.5s ease-in-out infinite;
+            animation-delay: 1.8s;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-800);
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--white);
+            border-bottom: 1px solid var(--gray-200);
+            padding: 0 24px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo { font-weight: 700; font-size: 22px; color: var(--primary); }
+        .logo span { color: var(--gray-800); }
+        .header-actions { display: flex; gap: 12px; }
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border: 1px solid var(--gray-200);
+            background: var(--white);
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--gray-600);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .nav-btn:hover { border-color: var(--primary); color: var(--primary); }
+        .nav-btn.primary { background: var(--primary); border-color: var(--primary); color: var(--white); }
+        .nav-btn.primary:hover { background: #0052CC; }
+
+        /* Main Layout - 60:40 ratio */
+        .main-container {
+            display: grid;
+            grid-template-columns: 60fr 40fr;
+            min-height: calc(100vh - 60px);
+        }
+        .left-panel {
+            padding: 24px;
+            overflow-y: auto;
+            max-height: calc(100vh - 60px);
+        }
+
+        /* Patient Header */
+        .patient-header {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 16px 20px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .patient-info { display: flex; align-items: center; gap: 14px; }
+        .patient-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, #0052CC 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 18px;
+        }
+        .patient-details h1 { font-size: 17px; font-weight: 700; color: var(--gray-900); margin-bottom: 2px; }
+        .patient-meta { display: flex; gap: 8px; font-size: 12px; color: var(--gray-500); }
+        .status-badges { display: flex; gap: 8px; }
+        .badge {
+            padding: 5px 10px;
+            border-radius: 16px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .badge.partial { background: var(--warning-light); color: var(--warning); }
+        .badge.onshore { background: var(--primary-light); color: var(--primary); }
+
+        /* Fitness Banner */
+        .fitness-banner {
+            border-radius: var(--radius-lg);
+            padding: 16px 20px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .fitness-banner.unfit {
+            background: linear-gradient(135deg, #FEF2F2 0%, #FEE2E2 100%);
+            border: 1px solid var(--danger-border);
+        }
+        .fitness-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--danger);
+            flex-shrink: 0;
+        }
+        .fitness-icon svg { width: 22px; height: 22px; color: var(--white); }
+        .fitness-content { flex: 1; }
+        .fitness-content h2 { font-size: 16px; font-weight: 700; color: var(--danger); margin-bottom: 2px; }
+        .fitness-content p { font-size: 12px; color: var(--gray-600); }
+        .fitness-stats { display: flex; gap: 10px; }
+        .fitness-stat {
+            text-align: center;
+            padding: 8px 12px;
+            background: rgba(255,255,255,0.8);
+            border-radius: var(--radius-sm);
+            min-width: 60px;
+        }
+        .fitness-stat-value { font-size: 18px; font-weight: 700; }
+        .fitness-stat-value.critical { color: var(--danger); }
+        .fitness-stat-value.warning { color: var(--warning); }
+        .fitness-stat-value.success { color: var(--success); }
+                .fitness-stat-value.bullot { color: var(--bullot); }
+
+        .fitness-stat-label { font-size: 9px; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+
+        /* Section Card */
+        .section-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-100);
+            overflow: hidden;
+        }
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .section-header:hover { background: var(--gray-50); }
+        .section-header-left { display: flex; align-items: center; gap: 10px; }
+        .section-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gray-100);
+        }
+        .section-icon svg { width: 15px; height: 15px; color: var(--gray-600); }
+        .section-title { font-size: 14px; font-weight: 600; color: var(--gray-800); }
+        .chevron { width: 18px; height: 18px; color: var(--gray-400); transition: transform 0.2s; }
+        .section-header.expanded .chevron { transform: rotate(180deg); }
+        .section-content { display: none; border-top: 1px solid var(--gray-100); }
+        .section-content.show { display: block; }
+
+
+          /* Vitals Grid */
+          
+        .vitals-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--gray-100);
+        }
+        .vital-item {
+            background: var(--white);
+            padding: 14px 16px;
+        }
+        .vital-label { font-size: 10px; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 500; margin-bottom: 4px; }
+        .vital-value { font-size: 16px; font-weight: 600; color: var(--gray-800); }
+        .vital-value.critical { color: var(--critical); }
+        .vital-value.warning { color: var(--warning); }
+        .vital-value.success { color: var(--success); }
+        .vital-unit { font-size: 11px; color: var(--gray-400); font-weight: 400; }
+        .vital-status { font-size: 10px; margin-top: 2px; }
+        .vital-status.high { color: var(--critical); }
+
+        /* AI Model Buttons - Circular Icon Only */
+        .ai-model-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .ai-model-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .ai-model-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .ai-model-btn svg {
+            width: 20px;
+            height: 20px;
+            color: white;
+            stroke: white;
+            fill: none;
+        }
+        .ai-model-btn.mental-health { 
+            background: linear-gradient(135deg, #7C3AED, #8B5CF6); 
+        }
+        .ai-model-btn.cardiovascular { 
+            background: linear-gradient(135deg, #DC2626, #EF4444); 
+        }
+        .ai-model-btn.fraud-detection { 
+            background: linear-gradient(135deg, #EA580C, #F97316); 
+        }
+
+        /* Condition card header inline layout */
+        .condition-title-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .condition-title-row h3 {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+
+        /* AI Section - Clean/Minimal Colors */
+        .ai-section {
+            border-left: 3px solid var(--gray-300);
+        }
+        .insight-summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 18px;
+            background: var(--gray-50);
+            border-bottom: 1px solid var(--gray-100);
+        }
+        .summary-stats { display: flex; gap: 16px; }
+        .summary-stat { display: flex; align-items: center; gap: 6px; }
+        .stat-dot { width: 8px; height: 8px; border-radius: 50%; }
+        .stat-dot.abnormal { background: var(--danger); }
+        .stat-dot.normal { background: var(--success); }
+        .stat-text { font-size: 13px; color: var(--gray-600); }
+        .ai-badge { font-size: 11px; color: var(--gray-400); display: flex; align-items: center; gap: 4px; }
+        .ai-badge svg { width: 14px; height: 14px; }
+
+        /* Category - Clean version */
+        .category { border-bottom: 1px solid var(--gray-100); }
+        .category:last-child { border-bottom: none; }
+        .category-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 18px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .category-header:hover { background: var(--gray-50); }
+        .category-left { display: flex; align-items: center; gap: 8px; }
+        .category-name { font-size: 13px; font-weight: 500; color: var(--gray-700); }
+        .category-status {
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+        .category-status.abnormal { background: var(--danger-light); color: var(--danger); }
+        .category-status.normal { background: var(--success-light); color: var(--success); }
+        .category-link { color: var(--gray-400); }
+        .category-link:hover { color: var(--primary); }
+        .category-link svg { width: 14px; height: 14px; }
+        .category-content { padding: 0 18px 14px; display: none; }
+        .category-content.show { display: block; }
+
+        /* Findings - Minimal */
+        .finding {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--gray-50);
+        }
+        .finding:last-child { border-bottom: none; }
+        .finding-dot { width: 5px; height: 5px; border-radius: 50%; margin-top: 7px; flex-shrink: 0; background: var(--gray-400); }
+        .finding-dot.critical { background: var(--danger); }
+        .finding-dot.warning { background: var(--warning); }
+        .finding-text { flex: 1; font-size: 13px; color: var(--gray-600); line-height: 1.5; }
+        
+        /* ECG Params Section */
+        .ecg-params-section { margin-top: 8px; }
+        .ecg-params-title { font-size: 12px; font-weight: 600; color: var(--gray-600); margin-bottom: 4px; }
+        .ecg-params-title.abnormal-title { color: var(--danger); }
+        
+        /* Param dot green for low risk */
+        .param-dot.green { background: var(--success); }
+        
+        /* Abnormal value styling */
+        .abnormal-value { color: var(--danger); }
+
+        /* Params - Minimal */
+        .params-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .param-tag {
+            padding: 3px 8px;
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            font-size: 11px;
+            color: var(--gray-600);
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .param-tag.abnormal { background: var(--danger-light); border-color: var(--danger-border); color: var(--danger); }
+
+        /* Classification Summary - Clean */
+        .ai-summary {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-100);
+        }
+        .ai-summary-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .ai-summary-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gray-700);
+        }
+        .ai-summary-badge svg { width: 16px; height: 16px; color: var(--gray-500); }
+        .key-findings-badge {
+            padding: 3px 8px;
+            background: var(--gray-100);
+            border-radius: 10px;
+            color: var(--gray-500);
+            font-size: 10px;
+            font-weight: 600;
+        }
+        .ai-summary p {
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--gray-600);
+        }
+        .ai-summary p strong { color: var(--gray-800); }
+        .summary-bullets {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 12px 0;
+        }
+        .summary-bullets li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 6px 0;
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--gray-600);
+        }
+        .summary-bullets li::before {
+            content: '';
+            width: 5px;
+            height: 5px;
+            background: var(--gray-400);
+            border-radius: 50%;
+            margin-top: 8px;
+            flex-shrink: 0;
+        }
+        .summary-bullets li strong { color: var(--gray-800); }
+        .reference-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--gray-500);
+            text-decoration: none;
+        }
+        .reference-link:hover { color: var(--primary); }
+
+        /* Conditions Grid - with visible section buttons */
+        .conditions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .condition-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-100);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+        .condition-card:hover { box-shadow: var(--shadow); }
+        .condition-card.expanded { grid-column: span 2; }
+        .condition-header {
+            padding: 14px 16px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .condition-header:hover { background: var(--gray-50); }
+        .condition-header-left { display: flex; gap: 10px; flex: 1; }
+        .risk-indicator { width: 6px; height: 6px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+        .risk-indicator.high { background: var(--danger); }
+        .risk-indicator.medium { background: var(--warning); }
+        .risk-indicator.low { background: var(--success); }
+                .risk-indicator.bullot { background: var(--bullot); }
+
+        .condition-title-area { flex: 1; }
+        .condition-title-area h3 { font-size: 14px; font-weight: 600; color: var(--gray-800); margin-bottom: 4px; }
+        .condition-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+        .meta-tag {
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 500;
+        }
+        .meta-tag.risk-high { background: var(--danger-light); color: var(--danger); }
+        .meta-tag.risk-low { background: var(--success-light); color: var(--success); }
+        .risk-indicator.high { background: var(--danger); }
+        .risk-indicator.low { background: var(--success); }
+        
+        /* Section buttons visible on card header */
+        .section-buttons {
+            display: flex;
+            gap: 4px;
+            margin-top: 8px;
+        }
+        .section-btn {
+            padding: 4px 8px;
+            background: var(--primary-light);
+            border: 1px solid #B3D4FF;
+            border-radius: 4px;
+            font-size: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .section-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+        
+        /* Info tooltip for Disease Conditions */
+      
+       .info-tooltip.filled {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    background: var(--primary);
+    border-radius: 50%;
+    cursor: help;
+    margin-left: 8px;
+}
+.info-tooltip.filled span:first-child {
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--white);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+}
+
+.info-tooltip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    background: var(--primary-light);
+    border-radius: 50%;
+    cursor: help;
+    margin-left: 8px;
+    border: 1px solid #B3D4FF;
+}
+.info-tooltip svg {
+    width: 14px;
+    height: 14px;
+    color: var(--primary);
+}
+.info-tooltip:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+}
+.tooltip-text {
+    visibility: hidden;
+    opacity: 0;
+    position: absolute;
+    bottom: 130%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 280px;
+    padding: 10px 12px;
+    background: var(--gray-800);
+    color: var(--white);
+    font-size: 11px;
+    line-height: 1.5;
+    border-radius: var(--radius-sm);
+    z-index: 100;
+    transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.tooltip-text::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: var(--gray-800);
+}
+
+        
+        .condition-params {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 8px;
+        }
+        .param-chip {
+            padding: 2px 8px;
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            font-size: 11px;
+            color: var(--gray-500);
+        }
+        .param-chip.more { background: var(--gray-100); color: var(--gray-600); }
+        .expand-icon {
+            width: 22px;
+            height: 22px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .expand-icon svg { width: 14px; height: 14px; color: var(--gray-400); transition: transform 0.2s; }
+        .condition-card.expanded .expand-icon svg { transform: rotate(180deg); }
+
+        /* Condition Expanded Content */
+        .condition-content { display: none; border-top: 1px solid var(--gray-100); }
+        .condition-card.expanded .condition-content { display: block; }
+        .condition-body { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+        .condition-section { padding: 14px 16px; }
+        .condition-section:first-child { border-right: 1px solid var(--gray-100); }
+        .condition-section-title {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .clinical-summary { font-size: 12px; line-height: 1.6; color: var(--gray-600); }
+        .clinical-summary-bullets {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .clinical-summary-bullets li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 4px 0;
+            font-size: 12px;
+            line-height: 1.5;
+            color: var(--gray-600);
+        }
+        .clinical-summary-bullets li::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            background: var(--gray-400);
+            border-radius: 50%;
+            margin-top: 6px;
+            flex-shrink: 0;
+        }
+        .clinical-summary-bullets li strong { color: var(--gray-800); }
+        .parameters-list { list-style: none; }
+        .parameters-list li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 0;
+            font-size: 12px;
+            color: var(--gray-700);
+            border-bottom: 1px solid var(--gray-50);
+        }
+        .parameters-list li:last-child { border-bottom: none; }
+        .param-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--danger); }
+
+        /* Guidelines Reference in expanded card */
+        .guidelines-ref {
+            padding: 12px 16px;
+            background: var(--gray-50);
+            border-top: 1px solid var(--gray-100);
+        }
+        .guidelines-ref-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+        .guidelines-ref-header svg { width: 14px; height: 14px; color: var(--gray-500); }
+        .guidelines-ref-header span { font-size: 11px; font-weight: 600; color: var(--gray-500); }
+        .section-links { display: flex; gap: 6px; }
+        .section-link {
+            padding: 5px 10px;
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 4px;
+            font-size: 11px;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--gray-600);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .section-link:hover { border-color: var(--primary); color: var(--primary); }
+        .section-link.active { background: var(--primary); color: var(--white); border-color: var(--primary); }
+
+        /* PDF Viewer Inline */
+        .pdf-viewer-inline {
+            margin-top: 10px;
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            display: none;
+        }
+        .pdf-viewer-inline.active { display: block; }
+        .pdf-viewer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            background: var(--gray-800);
+            color: var(--white);
+        }
+        .pdf-title { font-size: 12px; font-weight: 500; }
+        .pdf-controls { display: flex; align-items: center; gap: 8px; }
+        .pdf-page-info { font-size: 11px; color: var(--gray-300); font-family: 'JetBrains Mono', monospace; }
+        .close-pdf {
+            padding: 4px 10px;
+            background: var(--gray-700);
+            border: none;
+            border-radius: 4px;
+            color: var(--gray-300);
+            font-size: 11px;
+            cursor: pointer;
+        }
+        .close-pdf:hover { background: var(--gray-600); color: var(--white); }
+        .pdf-content {
+            padding: 16px;
+            max-height: 200px;
+            overflow-y: auto;
+            font-size: 12px;
+            line-height: 1.7;
+            color: var(--gray-700);
+            background: #FAFAFA;
+        }
+        .pdf-content h4 { font-size: 13px; font-weight: 600; color: var(--gray-800); margin-bottom: 8px; }
+        .pdf-section-number { font-family: 'JetBrains Mono', monospace; font-weight: 600; color: var(--primary); }
+
+        /* Reports Section */
+        .reports-section {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-100);
+            overflow: hidden;
+        }
+        .reports-header {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .reports-title { font-size: 14px; font-weight: 600; color: var(--gray-800); }
+        .upload-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            background: var(--primary);
+            border: none;
+            border-radius: var(--radius-sm);
+            color: var(--white);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .upload-btn:hover { background: #0052CC; }
+        .upload-btn svg { width: 14px; height: 14px; }
+        .reports-list { padding: 6px; }
+        .report-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: var(--radius-sm);
+            transition: background 0.15s;
+        }
+        .report-item:hover { background: var(--gray-50); }
+        .report-item:hover .report-actions { opacity: 1; }
+        .report-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            background: #FEE2E2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--danger);
+        }
+        .report-info { flex: 1; }
+        .report-name { font-size: 13px; font-weight: 500; color: var(--gray-800); margin-bottom: 1px; }
+        .report-meta { font-size: 11px; color: var(--gray-400); }
+        .report-status { padding: 3px 7px; border-radius: 4px; font-size: 10px; font-weight: 500; }
+        .report-status.abnormal { background: var(--danger-light); color: var(--danger); }
+        .report-status.normal { background: var(--success-light); color: var(--success); }
+        .report-actions { display: flex; gap: 4px; opacity: 0; transition: opacity 0.15s; }
+        .action-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 4px;
+            border: 1px solid var(--gray-200);
+            background: var(--white);
+            color: var(--gray-500);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .action-btn:hover { border-color: var(--primary); color: var(--primary); }
+        .action-btn svg { width: 14px; height: 14px; }
+
+        /* Right Panel */
+        .right-panel {
+            background: var(--white);
+            border-left: 1px solid var(--gray-200);
+            overflow-y: auto;
+            max-height: calc(100vh - 60px);
+        }
+        .right-panel-header {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            background: var(--white);
+            z-index: 10;
+        }
+        .right-panel-title { font-size: 14px; font-weight: 600; color: var(--gray-800); }
+        .panel-controls { display: flex; gap: 4px; }
+        .panel-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 4px;
+            border: 1px solid var(--gray-200);
+            background: var(--white);
+            color: var(--gray-500);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .panel-btn:hover { background: var(--gray-50); color: var(--gray-700); }
+        .pft-content { padding: 18px; }
+        .pft-patient-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding: 14px;
+            background: var(--gray-50);
+            border-radius: var(--radius);
+            margin-bottom: 16px;
+            font-size: 12px;
+        }
+        .pft-info-item { display: flex; justify-content: space-between; }
+        .pft-info-label { color: var(--gray-500); }
+        .pft-info-value { font-weight: 500; color: var(--gray-800); }
+        .pft-graph-placeholder {
+            height: 160px;
+            background: var(--gray-50);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-400);
+            margin-bottom: 16px;
+            border: 1px dashed var(--gray-200);
+            font-size: 12px;
+        }
+        .pft-interpretation {
+            padding: 12px 14px;
+            background: var(--success-light);
+            border-radius: var(--radius-sm);
+            margin-bottom: 16px;
+        }
+        .pft-interpretation-label {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+        .pft-interpretation-value { font-size: 13px; font-weight: 600; color: var(--success); }
+        .pft-table { width: 100%; font-size: 11px; border-collapse: collapse; }
+        .pft-table th {
+            text-align: left;
+            padding: 8px 6px;
+            background: var(--gray-50);
+            font-weight: 600;
+            color: var(--gray-600);
+            border-bottom: 1px solid var(--gray-200);
+        }
+        .pft-table td { padding: 8px 6px; border-bottom: 1px solid var(--gray-100); color: var(--gray-700); }
+        .pft-table .highlight { background: var(--primary-light); font-weight: 600; color: var(--primary); }
+
+        /* Submit Bar - adjusted for 60:40 */
+        .submit-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 40%;
+            background: var(--white);
+            border-top: 1px solid var(--gray-200);
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 100;
+        }
+        .submit-info { font-size: 13px; color: var(--gray-500); }
+        .submit-actions { display: flex; gap: 10px; }
+        .btn {
+            padding: 9px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .btn-secondary { background: var(--white); border: 1px solid var(--gray-200); color: var(--gray-600); }
+        .btn-secondary:hover { border-color: var(--gray-300); background: var(--gray-50); }
+        .btn-primary { background: var(--primary); border: 1px solid var(--primary); color: var(--white); }
+        .btn-primary:hover { background: #0052CC; }
+
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-in { animation: fadeIn 0.3s ease-out; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 3px; }
+
+        /* Bottom spacer */
+        .bottom-spacer { height: 70px; }
+
+
+           /* Consolidated Report Item */
+        .consolidated-report {
+            padding: 14px 18px;
+            border-top: 1px solid var(--gray-100);
+            background: var(--gray-50);
+        }
+        .consolidated-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .consolidated-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+        }
+        .consolidated-item .report-icon {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        /* ============================================
+           DECISION SECTION - Fit To Work / Unfit / Re Medical
+        ============================================ */
+        .decision-section {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-100);
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        /* Radio Button Group */
+        .decision-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            padding: 18px;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .decision-option {
+            position: relative;
+        }
+
+        .decision-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .decision-option label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 16px;
+            background: var(--white);
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.15s;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--gray-700);
+        }
+
+        .decision-option label:hover {
+            border-color: var(--gray-300);
+            background: var(--gray-50);
+        }
+
+        .decision-option input[type="radio"]:checked + label {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .radio-circle {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--gray-300);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.15s;
+        }
+
+        .decision-option input[type="radio"]:checked + label .radio-circle {
+            border-color: var(--primary);
+        }
+
+        .radio-circle::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--primary);
+            transform: scale(0);
+            transition: transform 0.15s;
+        }
+
+        .decision-option input[type="radio"]:checked + label .radio-circle::after {
+            transform: scale(1);
+        }
+
+        /* Sub-options (Fit To Work options) */
+        .sub-options {
+            display: none;
+            padding: 0 18px 18px;
+        }
+
+        .sub-options.show {
+            display: block;
+        }
+
+        .sub-options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+
+        .sub-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sub-option input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--gray-300);
+            border-radius: 4px;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+
+        .sub-option label {
+            font-size: 13px;
+            color: var(--gray-700);
+            cursor: pointer;
+        }
+
+        /* Follow-up Fields */
+        .followup-section {
+            padding: 18px;
+            border-top: 1px solid var(--gray-100);
+        }
+
+        .followup-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .followup-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--gray-700);
+            min-width: 100px;
+        }
+
+        .followup-input {
+            width: 80px;
+            padding: 8px 12px;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            color: var(--gray-700);
+            outline: none;
+            transition: border-color 0.15s;
+        }
+
+        .followup-input:focus {
+            border-color: var(--primary);
+        }
+
+        .followup-select {
+            padding: 8px 12px;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            color: var(--gray-700);
+            background: var(--white);
+            outline: none;
+            cursor: pointer;
+            min-width: 100px;
+        }
+
+        .followup-select:focus {
+            border-color: var(--primary);
+        }
+
+        .reason-select {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            color: var(--gray-500);
+            background: var(--white);
+            outline: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .reason-select:hover {
+            border-color: var(--gray-300);
+        }
+
+        .reason-select svg {
+            width: 16px;
+            height: 16px;
+            color: var(--gray-400);
+        }
+
+        /* Recommendations */
+        .recommendations-section {
+            padding: 0 18px 18px;
+        }
+
+        .recommendations-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .recommendations-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--gray-700);
+        }
+
+        .saved-recommendations {
+            font-size: 12px;
+            color: var(--primary);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .saved-recommendations:hover {
+            text-decoration: underline;
+        }
+
+        .recommendations-textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 12px 14px;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-family: inherit;
+            color: var(--gray-700);
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.15s;
+        }
+
+        .recommendations-textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .recommendations-textarea::placeholder {
+            color: var(--gray-400);
+        }
+
+        /* Action Buttons */
+        .decision-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            padding: 16px 18px;
+            border-top: 1px solid var(--gray-100);
+            background: var(--gray-50);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            color: var(--gray-600);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--gray-300);
+            background: var(--gray-50);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            border: 1px solid var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #0052CC;
+        }
+        /* Right Panel - PDF Viewer */
+        .right-panel {
+            background: var(--white);
+            border-left: 1px solid var(--gray-200);
+            display: flex;
+            flex-direction: column;
+            max-height: calc(100vh - 60px);
+        }
+        .right-panel-header {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--white);
+            z-index: 10;
+            flex-shrink: 0;
+        }
+        .right-panel-title { font-size: 14px; font-weight: 600; color: var(--gray-800); }
+        .panel-controls { display: flex; gap: 4px; }
+        .panel-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 4px;
+            border: 1px solid var(--gray-200);
+            background: var(--white);
+            color: var(--gray-500);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .panel-btn:hover { background: var(--gray-50); color: var(--gray-700); }
+
+        /* PDF Viewer Container */
+        .pdf-viewer-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: var(--gray-100);
+            overflow: hidden;
+        }
+
+        .pdf-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            flex: 1;
+        }
+
+        .pdf-fallback {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: var(--gray-500);
+            padding: 40px;
+            text-align: center;
+        }
+
+        .pdf-fallback svg {
+            color: var(--gray-400);
+        }
+
+        .pdf-fallback p {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        /* Internal Comments Section */
+        .comments-section {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-100);
+            overflow: hidden;
+        }
+
+        .comments-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 18px;
+        }
+
+        .comments-header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .comments-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gray-100);
+        }
+
+        .comments-icon svg {
+            width: 15px;
+            height: 15px;
+            color: var(--gray-600);
+        }
+
+        .comments-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+
+        .add-comment-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .add-comment-btn:hover {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        .add-comment-btn svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* Comments List */
+        .comments-list {
+            padding: 0 18px 16px;
+        }
+
+        .comment-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .comment-item:last-child {
+            border-bottom: none;
+        }
+
+        .comment-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 12px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .comment-content {
+            flex: 1;
+        }
+
+        .comment-header-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .comment-author {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+
+        .comment-time {
+            font-size: 11px;
+            color: var(--gray-400);
+        }
+
+        .comment-text {
+            font-size: 13px;
+            color: var(--gray-600);
+            line-height: 1.5;
+        }
+
+        .no-comments {
+            text-align: center;
+            padding: 20px;
+            color: var(--gray-400);
+            font-size: 13px;
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s ease;
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            transform: scale(0.95) translateY(10px);
+            transition: transform 0.2s ease;
+        }
+
+        .modal-overlay.show .modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .modal-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            border: none;
+            background: var(--gray-100);
+            color: var(--gray-500);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s;
+        }
+
+        .modal-close:hover {
+            background: var(--gray-200);
+            color: var(--gray-700);
+        }
+
+        .modal-close svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--gray-700);
+            margin-bottom: 8px;
+        }
+
+        .modal-textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 12px 14px;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-family: inherit;
+            color: var(--gray-700);
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.15s;
+        }
+
+        .modal-textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+        }
+
+        .modal-textarea::placeholder {
+            color: var(--gray-400);
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            padding: 16px 20px;
+            border-top: 1px solid var(--gray-100);
+            background: var(--gray-50);
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+        }
+
+        .modal-btn {
+            padding: 10px 18px;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .modal-btn-secondary {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            color: var(--gray-600);
+        }
+
+        .modal-btn-secondary:hover {
+            background: var(--gray-50);
+            border-color: var(--gray-300);
+        }
+
+        .modal-btn-primary {
+            background: var(--primary);
+            border: 1px solid var(--primary);
+            color: var(--white);
+        }
+
+        .modal-btn-primary:hover {
+            background: #0052CC;
+        }
+
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-in { animation: fadeIn 0.3s ease-out; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">aman<span>.ai</span></div>
+        <div class="header-actions">
+            <button class="nav-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                Previous
+            </button>
+            <button class="nav-btn primary">
+                Next
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div class="left-panel">
+            <!-- Patient Header -->
+            <div class="patient-header animate-in">
+                <div class="patient-info">
+                    <div class="patient-avatar">AA</div>
+                    <div class="patient-details">
+                        <h1>Akbar Ali</h1>
+                        <div class="patient-meta">
+                            <span>MR: OMC446682</span>
+                            <span>•</span>
+                            <span>35, Male</span>
+                            <span>•</span>
+                            <span>Mason</span>
+                            <span>•</span>
+                            <span>BARIJ MUNITIONS</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="status-badges">
+                    <span class="badge partial">Review Pending</span>
+                    <span class="badge onshore">On-Shore</span>
+                </div>
+            </div>
+
+        
+            <!-- Internal Comments Section -->
+            <div class="comments-section animate-in">
+                <div class="comments-header">
+                    <div class="comments-header-left">
+                        <div class="comments-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                            </svg>
+                        </div>
+                        <span class="comments-title">Internal Comments</span>
+                    </div>
+                    <button class="add-comment-btn" onclick="openCommentModal()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"/>
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                        Add
+                    </button>
+                </div>
+                <div class="comments-list" id="comments-list">
+                    <!-- Comments will be added here dynamically -->
+                    <div class="no-comments" id="no-comments">No comments yet</div>
+                </div>
+            </div>
+
+               <!-- Fitness Banner - AI Generated -->
+            <div class="ai-generated-wrapper ai-fitness-banner-wrapper animate-in">
+                <div class="ai-generated-inner">
+                    <span class="ai-corner-sparkle top-left"></span>
+                    <span class="ai-corner-sparkle top-right"></span>
+                    <span class="ai-corner-sparkle bottom-right"></span>
+            <div class="fitness-banner unfit">
+                <div class="fitness-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M15 9l-6 6M9 9l6 6"/>
+                    </svg>
+                </div>
+                <div class="fitness-content">
+                    <h2 style="display: flex; align-items: center; gap: 10px;">AI Observation: Unfit 
+                        <!-- <span class="ai-indicator-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>AI Generated
+                    </span> -->
+                </h2>
+                    <p>Multiple high-risk conditions detected for Mason role in On-Shore locations</p>
+                </div>
+                   <div class="fitness-stats">
+                    <div class="fitness-stat"><div class="fitness-stat-value critical">3</div><div class="fitness-stat-label">High Risk</div></div>
+                    <div class="fitness-stat"><div class="fitness-stat-value warning">0</div><div class="fitness-stat-label">Medium</div></div>
+                    <div class="fitness-stat"><div class="fitness-stat-value success">1</div><div class="fitness-stat-label">Low Risk</div></div>
+                </div>
+              
+            </div>
+                </div>
+            </div>
+
+              <!-- Classification Summary - AI Generated -->
+            <div class="ai-generated-wrapper ai-summary-wrapper animate-in" style="margin-bottom: 16px;">
+                <div class="ai-generated-inner">
+                    <span class="ai-corner-sparkle top-left"></span>
+                    <span class="ai-corner-sparkle top-right"></span>
+                    <span class="ai-corner-sparkle bottom-right"></span>
+            <div class="ai-summary">
+                <div class="ai-summary-header">
+                    <span class="ai-summary-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                        </svg>
+                        Classification Summary
+                    </span>
+                    <!-- <span class="ai-indicator-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>AI Generated</span> -->
+                </div>
+                <ul class="summary-bullets">
+                    <li>The candidate has <strong>hypertension</strong>, <strong>dyslipidaemia</strong>, and <strong>glycosuria</strong>, all assessed as high risk and explicitly disqualifying for the Mason role due to safety and performance concerns.</li>
+                    <li>Hypertension exceeding acceptable blood pressure limits is not suitable for the Mason role in On-Shore locations as specified in section <strong>10.6.3</strong>.</li>
+                    <li>Dyslipidaemia with elevated lipid levels is disqualifying for this physically demanding role per section <strong>10.15</strong>.</li>
+                    <li>Glycosuria indicating possible underlying diabetes or renal dysfunction is also disqualifying for the Mason role according to section <strong>10.9.2</strong>.</li>
+                    <li>These conditions collectively render the candidate unfit for the Mason role in On-Shore locations.</li>
+                </ul>
+                <a href="#" class="reference-link">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                    </svg>
+                    This is an AI generated insight. Final decision will be made by a certified doctor.
+                </a>
+            </div>
+                </div>
+            </div>
+
+
+
+          <!-- Probable Conditions - AI Generated Section -->
+<div class="ai-generated-wrapper ai-conditions-wrapper animate-in">
+    <div class="ai-generated-inner" style="padding: 16px;">
+        <span class="ai-corner-sparkle top-left"></span>
+        <span class="ai-corner-sparkle top-right"></span>
+        <span class="ai-corner-sparkle bottom-left"></span>
+        <span class="ai-corner-sparkle bottom-right"></span>
+<div style="margin-bottom: 12px; display: flex; align-items: center;">
+    <span style="font-size: 14px; font-weight: 600; color: var(--gray-800);">Disease Conditions</span>
+    <div class="info-tooltip filled">
+        <span>i</span>
+        <span class="tooltip-text">Based on the combinations of anomalies, parameters and previous medical
+            history, these probable disease conditions are identified by AI.</span>
+    </div>
+    <span style="font-size: 12px; color: var(--gray-500); margin-left: 8px;">3 conditions detected</span>
+    <!-- <span class="ai-indicator-badge" style="margin-left: auto;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>AI Generated</span> -->
+</div>
+
+            <!-- Conditions Grid - 4 conditions from screenshots -->
+            <div class="conditions-grid">
+                <!-- Hypertension Card - High Risk -->
+                <div class="condition-card" id="hypertension-card">
+                    <div class="condition-header" onclick="toggleCondition('hypertension-card')">
+                        <div class="condition-header-left">
+                            <div class="risk-indicator high"></div>
+                            <div class="condition-title-area">
+                                <div class="condition-title-row">
+                                    <h3>Hypertension</h3>
+                                    <span class="meta-tag risk-high">High Risk</span>
+                                </div>
+                                <div class="section-buttons">
+                                    <button class="section-btn" onclick="event.stopPropagation(); showGuideline('10.6')">Section: 10.6</button>
+                                    <button class="section-btn" onclick="event.stopPropagation(); showGuideline('10.6.3')">Section: 10.6.3</button>
+                                </div>
+                                <div class="condition-params">
+                                    <span class="param-chip">bp_systolic-142</span>
+                                    <span class="param-chip">bp_diastolic-90</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="expand-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="condition-content">
+                        <div class="condition-body">
+                            <div class="condition-section">
+                                <div class="condition-section-title">Clinical Summary</div>
+                                <ul class="clinical-summary-bullets">
+                                    <li>The candidate has <strong>hypertension</strong> with a blood pressure of <strong>142/90 mmHg</strong></li>
+                                    <li>This exceeds the commonly accepted threshold of <strong>140/90 mmHg</strong> for employment suitability</li>
+                                    <li>The guidelines indicate that uncomplicated and well-controlled hypertension is generally acceptable</li>
+                                    <li>However, hypertension that is <strong>uncontrolled or complicated</strong> requires assessment for prognosis and ability to perform essential job tasks</li>
+                                    <li>Given the candidate's blood pressure exceeds the threshold and no information on control or treatment is provided, this condition is considered <strong>uncontrolled and disqualifying</strong> for the physically demanding role of a mason</li>
+                                </ul>
+                            </div>
+                            <div class="condition-section">
+                                <div class="condition-section-title">Key Clinical Parameters</div>
+                                <ul class="parameters-list">
+                                    <li><span class="param-dot"></span> bp_systolic-142</li>
+                                    <li><span class="param-dot"></span> bp_diastolic-90</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="guidelines-ref">
+                            <div class="guidelines-ref-header">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                </svg>
+                                <span>Clinical Guidelines References</span>
+                            </div>
+                            <div class="section-links">
+                                <button class="section-link" onclick="togglePdf('hypertension-pdf', this)">Section: 10.6</button>
+                                <button class="section-link" onclick="togglePdf('hypertension-pdf-2', this)">Section: 10.6.3</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dyslipidaemia Card - High Risk -->
+                <div class="condition-card" id="dyslipidaemia-card">
+                    <div class="condition-header" onclick="toggleCondition('dyslipidaemia-card')">
+                        <div class="condition-header-left">
+                            <div class="risk-indicator high"></div>
+                            <div class="condition-title-area">
+                                <div class="condition-title-row">
+                                    <h3>Dyslipidaemia</h3>
+                                    <span class="meta-tag risk-high">High Risk</span>
+                                </div>
+                                <div class="section-buttons">
+                                    <button class="section-btn" onclick="event.stopPropagation(); showGuideline('10.15')">Section: 10.15</button>
+                                </div>
+                                <div class="condition-params">
+                                    <span class="param-chip">Total Cholesterol-245</span>
+                                    <span class="param-chip">LDL Cholesterol-172</span>
+                                    <span class="param-chip">Triglycerides-225</span>
+                                    <span class="param-chip more">+1 more</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="expand-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="condition-content">
+                        <div class="condition-body">
+                            <div class="condition-section">
+                                <div class="condition-section-title">Clinical Summary</div>
+                                <ul class="clinical-summary-bullets">
+                                    <li>The candidate has <strong>dyslipidaemia</strong> with <strong>Total Cholesterol of 245 mg/dl</strong></li>
+                                    <li><strong>LDL Cholesterol of 172 mg/dl</strong>, <strong>HDL Cholesterol of 34 mg/dl</strong>, and <strong>Triglycerides of 225 mg/dl</strong></li>
+                                    <li>All values exceed normal or optimal reference ranges</li>
+                                    <li>These values indicate <strong>high risk levels</strong> for all lipid parameters</li>
+                                    <li>Which are not within acceptable limits for a physically demanding job such as a <strong>Mason</strong></li>
+                                    <li>The condition poses a significant <strong>occupational health risk</strong> and is <strong>disqualifying</strong> for this role</li>
+                                </ul>
+                            </div>
+                            <div class="condition-section">
+                                <div class="condition-section-title">Key Clinical Parameters</div>
+                                <ul class="parameters-list">
+                                    <li><span class="param-dot"></span> Total Cholesterol-245</li>
+                                    <li><span class="param-dot"></span> LDL Cholesterol-172</li>
+                                    <li><span class="param-dot"></span> Triglycerides-225</li>
+                                    <li><span class="param-dot"></span> HDL Cholesterol-34</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="guidelines-ref">
+                            <div class="guidelines-ref-header">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                </svg>
+                                <span>Clinical Guidelines References</span>
+                            </div>
+                            <div class="section-links">
+                                <button class="section-link" onclick="togglePdf('dyslipidaemia-pdf', this)">Section: 10.15</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Diabetes Card - Low Risk -->
+                <div class="condition-card" id="diabetes-card">
+                    <div class="condition-header" onclick="toggleCondition('diabetes-card')">
+                        <div class="condition-header-left">
+                            <div class="risk-indicator low"></div>
+                            <div class="condition-title-area">
+                                <div class="condition-title-row">
+                                    <h3>Diabetes</h3>
+                                    <span class="meta-tag risk-low">Low Risk</span>
+                                </div>
+                                <div class="section-buttons">
+                                    <button class="section-btn" onclick="event.stopPropagation(); showGuideline('10.10.1')">Section: 10.10.1</button>
+                                </div>
+                                <div class="condition-params">
+                                    <span class="param-chip">Glucose-Positive</span>
+                                    <span class="param-chip">eAG-108.28</span>
+                                    <span class="param-chip">Glucose, Random-150</span>
+                                    <span class="param-chip more">+1 more</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="expand-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="condition-content">
+                        <div class="condition-body">
+                            <div class="condition-section">
+                                <div class="condition-section-title">Clinical Summary</div>
+                                <ul class="clinical-summary-bullets">
+                                    <li>The candidate has <strong>diabetes</strong> indicated by a <strong>positive glucose test</strong> and an <strong>HbA1c of 5.9%</strong></li>
+                                    <li>Which falls within the <strong>prediabetes range (5.7%-6.4%)</strong></li>
+                                    <li>According to the guidelines, individuals with <strong>Type 2 Diabetes Mellitus</strong> who are non-insulin dependent and have stable, well-controlled cases without complications are generally acceptable for remote area and offshore work such as masonry</li>
+                                    <li>The candidate's HbA1c level suggests <strong>good control</strong> without evidence of diabetic complications</li>
+                                    <li>Making the condition <strong>acceptable</strong> for the job role</li>
+                                </ul>
+                            </div>
+                            <div class="condition-section">
+                                <div class="condition-section-title">Key Clinical Parameters</div>
+                                <ul class="parameters-list">
+                                    <li><span class="param-dot green"></span> Glucose-Positive</li>
+                                    <li><span class="param-dot green"></span> eAG-108.28</li>
+                                    <li><span class="param-dot green"></span> Glucose, Random-150</li>
+                                    <li><span class="param-dot green"></span> HbA1c-5.9</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="guidelines-ref">
+                            <div class="guidelines-ref-header">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                </svg>
+                                <span>Clinical Guidelines References</span>
+                            </div>
+                            <div class="section-links">
+                                <button class="section-link" onclick="togglePdf('diabetes-pdf', this)">Section: 10.10.1</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+</div>
+
+<!-- Probable Disease Conditions Section -->
+<div class="ai-generated-wrapper ai-conditions-wrapper animate-in" style="margin-top: 16px;">
+    <div class="ai-generated-inner" style="padding: 16px;">
+        <span class="ai-corner-sparkle top-left"></span>
+        <span class="ai-corner-sparkle top-right"></span>
+        <span class="ai-corner-sparkle bottom-left"></span>
+        <span class="ai-corner-sparkle bottom-right"></span>
+        <div style="margin-bottom: 12px; display: flex; align-items: center;">
+            <span style="font-size: 14px; font-weight: 600; color: var(--gray-800);">Other Probable Disease Conditions</span>
+            <div class="info-tooltip filled">
+                <span>i</span>
+                <span class="tooltip-text">These are probable conditions that require further investigation and confirmation through additional tests.</span>
+            </div>
+            <span style="font-size: 12px; color: var(--gray-500); margin-left: 8px;">1 condition detected</span>
+        </div>
+
+        <!-- Probable Conditions Grid -->
+        <div class="conditions-grid">
+            <!-- Glycosuria Card - High Risk (Probable) -->
+            <div class="condition-card" id="glycosuria-card">
+                <div class="condition-header" onclick="toggleCondition('glycosuria-card')">
+                    <div class="condition-header-left">
+                        <div class="risk-indicator high"></div>
+                        <div class="condition-title-area">
+                            <div class="condition-title-row">
+                                <h3>Glycosuria</h3>
+                                <span class="meta-tag risk-high">High Risk</span>
+                            </div>
+                            <div class="section-buttons">
+                                <button class="section-btn" onclick="event.stopPropagation(); showGuideline('10.9.2')">Section: 10.9.2</button>
+                            </div>
+                            <div class="condition-params">
+                                <span class="param-chip">Glucose-Positive</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="expand-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="condition-content">
+                    <div class="condition-body">
+                        <div class="condition-section">
+                            <div class="condition-section-title">Clinical Summary</div>
+                            <ul class="clinical-summary-bullets">
+                                <li>The candidate has <strong>glycosuria</strong> as indicated by a <strong>Glucose-Positive</strong> urine test</li>
+                                <li>Where the reference range is <strong>NIL</strong></li>
+                                <li>This finding suggests <strong>active glucose presence in urine</strong>, which is abnormal</li>
+                                <li>May indicate underlying <strong>diabetes or renal tubular dysfunction</strong></li>
+                                <li>Given the job role as a Mason, which involves physical labor and potential safety risks</li>
+                                <li>The absence of any guideline allowance for glycosuria in this role makes the condition <strong>disqualifying</strong></li>
+                            </ul>
+                        </div>
+                        <div class="condition-section">
+                            <div class="condition-section-title">Key Clinical Parameters</div>
+                            <ul class="parameters-list">
+                                <li><span class="param-dot"></span> Glucose-Positive</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="guidelines-ref">
+                        <div class="guidelines-ref-header">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                            </svg>
+                            <span>Clinical Guidelines References</span>
+                        </div>
+                        <div class="section-links">
+                            <button class="section-link" onclick="togglePdf('glycosuria-pdf', this)">Section: 10.9.2</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+            <!-- AI Insight Section - AI Generated -->
+            <div class="ai-generated-wrapper ai-insights-wrapper animate-in" style="margin-bottom: 16px;">
+                <div class="ai-generated-inner">
+                    <span class="ai-corner-sparkle top-left"></span>
+                    <span class="ai-corner-sparkle top-right"></span>
+                    <span class="ai-corner-sparkle bottom-left"></span>
+                    <span class="ai-corner-sparkle bottom-right"></span>
+            
+            <!-- AI Model Buttons -->
+            <div class="ai-model-buttons" style="padding: 16px 16px 0 16px;">
+                <button class="ai-model-btn mental-health" onclick="openMentalHealthModel()" title="Mental Health Assessment">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2a8 8 0 0 0-8 8c0 2.5 1.5 5 3 6.5V20a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-3.5c1.5-1.5 3-4 3-6.5a8 8 0 0 0-8-8z"/>
+                        <path d="M9 21v1a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1"/>
+                    </svg>
+                </button>
+                <button class="ai-model-btn cardiovascular" onclick="openCardiovascularModel()" title="Cardiovascular Risk Assessment">
+                    <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </button>
+                <button class="ai-model-btn fraud-detection" onclick="openFraudDetectionModel()" title="Fraud Detection">
+                    <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                        <path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6h-5.6z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="section-card ai-section">
+                <div class="section-header expanded" onclick="toggleSection(this)">
+                    <div class="section-header-left">
+                        <div class="section-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                            </svg>
+                        </div>
+                        <span class="section-title">AI Clinical Insights</span>
+                        <!-- <span class="ai-indicator-badge" style="margin-left: 10px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>AI Generated</span> -->
+                    </div>
+                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                </div>
+                <div class="section-content show">
+                    
+                    <!-- Laboratory Reports -->
+                    <div class="category">
+                        <div class="category-header" onclick="toggleCat(this)">
+                            <div class="category-left">
+                                <span class="category-name">Laboratory Reports</span>
+                                <span class="category-status abnormal">Abnormal</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                                </svg>
+                            </div>
+                            <span class="category-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="category-content show">
+                            <div class="finding"><span class="finding-dot bullot"></span><span class="finding-text">Bilirubin detected in urine (Positive) whereas normal is NIL, indicating possible liver dysfunction.</span></div>
+                            <div class="finding"><span class="finding-dot bullot"></span><span class="finding-text">Glucose detected in urine (Positive) whereas normal is NIL, indicating possible glycosuria.</span></div>
+                            <div class="finding"><span class="finding-dot bullot"></span><span class="finding-text">HBA1C is 5.9%, which falls in the Prediabetes range (5.7%-6.4%), indicating elevated blood sugar levels.</span></div>
+                            <div class="finding"><span class="finding-dot bullot"></span><span class="finding-text">HDL Cholesterol is 34.0 mg/dL, which is below optimum and classified as High risk, indicating increased cardiovascular risk.</span></div>
+                            <div class="finding"><span class="finding-dot bullot"></span><span class="finding-text">The LDL was observed to be 172.0 mg/dl which is greater than the threshold of 116.0</span></div>
+                            <div class="finding"><span class="finding-dot bullot"></span><span class="finding-text">Total Cholesterol is 245.0 mg/dL, classified as High risk, indicating increased cardiovascular risk.</span></div>
+                            <div class="finding"><span class="finding-dot bullot"></span><span class="finding-text">Triglycerides level is 225.0 mg/dL, classified as High risk, indicating elevated lipid levels.</span></div>
+                        </div>
+                    </div>
+
+                    <!-- ECG -->
+                    <div class="category">
+                        <div class="category-header" onclick="toggleCat(this)">
+                            <div class="category-left">
+                                <span class="category-name">ECG</span>
+                                <span class="category-status abnormal">Abnormal</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                                </svg>
+                            </div>
+                            <span class="category-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="category-content">
+                            <div class="finding"><span class="finding-dot bullot"></span><span class="finding-text"><strong>Overall ECG Status: Abnormal</strong></span></div>
+                            <div class="finding"><span class="finding-dot bullot"></span><span class="finding-text">Some ECG parameters are abnormal and are listed below.</span></div>
+                            <div class="ecg-params-section">
+                                <div class="ecg-params-title">Normal Parameters:</div>
+                                <div class="finding"><span class="finding-dot bullot"></span><span class="finding-text">Vent rate: 90</span></div>
+                                <div class="finding"><span class="finding-dot bullot"></span><span class="finding-text">PR interval: 170</span></div>
+                                <div class="finding"><span class="finding-dot bullot"></span><span class="finding-text">QRS duration: 100</span></div>
+                                <div class="finding"><span class="finding-dot bullot"></span><span class="finding-text">QT interval: 428</span></div>
+                                <div class="finding"><span class="finding-dot bullot"></span><span class="finding-text">P axis: 60</span></div>
+                                <div class="finding"><span class="finding-dot bullot"></span><span class="finding-text">QRS axis: 80</span></div>
+                                <div class="finding"><span class="finding-dot bullot"></span><span class="finding-text">T axis: 45</span></div>
+                            </div>
+                            <div class="ecg-params-section">
+                                <div class="ecg-params-title abnormal-title">Abnormal Parameters:</div>
+                                <div class="finding"><span class="finding-dot critical"></span><span class="finding-text">QTc interval: 462</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pulmonary Function Test -->
+                    <div class="category">
+                        <div class="category-header">
+                            <div class="category-left">
+                                <span class="category-name">Pulmonary Function Test (Spirometry)</span>
+                                <span class="category-status normal">Normal</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hearing Test -->
+                    <div class="category">
+                        <div class="category-header">
+                            <div class="category-left">
+                                <span class="category-name">Hearing Test</span>
+                                <span class="category-status normal">Normal</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- X-Ray Chest -->
+                    <div class="category">
+                        <div class="category-header">
+                            <div class="category-left">
+                                <span class="category-name">X-Ray Chest</span>
+                                <span class="category-status normal">Normal</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Self Declarations -->
+                    <div class="category">
+                        <div class="category-header">
+                            <div class="category-left">
+                                <span class="category-name">Self Declarations</span>
+                                <span class="category-status normal">Normal</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                </div>
+            </div>
+    
+          
+         
+
+
+                <!-- Vitals Section -->
+            <div class="section-card animate">
+                <div class="section-header expanded" onclick="toggleSection(this)">
+                    <div class="section-header-left">
+                        <div class="section-icon vitals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+                        <span class="section-title">Vitals Information</span>
+                        <span class="section-badge abnormal">4 Abnormal</span>
+                    </div>
+                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+                <div class="section-content show">
+                    <div class="vitals-grid">
+                        <div class="vital-item"><span class="vital-label">Weight</span>&nbsp;&nbsp;&nbsp;<span class="vital-value">90 <span class="vital-unit">Kg</span></span></div>
+                        <div class="vital-item"><span class="vital-label">Height</span>&nbsp;&nbsp;&nbsp;<span class="vital-value">178 <span class="vital-unit">Cm</span></span></div>
+                        <div class="vital-item"><span class="vital-label">BMI</span>&nbsp;&nbsp;&nbsp;<span class="vital-value abnormal-value">28.4 <span class="vital-unit">kg/m²</span></span><span class="vital-status high">Overweight</span></div>
+                        <div class="vital-item"><span class="vital-label">Pulse</span>&nbsp;&nbsp;&nbsp;<span class="vital-value abnormal-value">82 <span class="vital-unit">bpm</span></span></div>
+                        <div class="vital-item"><span class="vital-label">BP Systolic</span>&nbsp;&nbsp;&nbsp;<span class="vital-value abnormal-value">142 <span class="vital-unit">mmHg</span></span><span class="vital-status high">High</span></div>
+                        <div class="vital-item"><span class="vital-label">BP Diastolic</span>&nbsp;&nbsp;&nbsp;<span class="vital-value abnormal-value">90 <span class="vital-unit">mmHg</span></span><span class="vital-status high">High</span></div>
+                        <div class="vital-item"><span class="vital-label">Resp Rate</span>&nbsp;&nbsp;&nbsp;<span class="vital-value">14 <span class="vital-unit">bpm</span></span></div>
+                        <div class="vital-item"><span class="vital-label">SpO2</span>&nbsp;&nbsp;&nbsp;<span class="vital-value">98 <span class="vital-unit">%</span></span></div>
+                        <div class="vital-item"><span class="vital-label">Temp</span>&nbsp;&nbsp;&nbsp;<span class="vital-value">13 <span class="vital-unit">°C</span></span></div>
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <!-- Reports Section -->
+            <div class="reports-section animate-in">
+                <div class="reports-header">
+                    <span class="reports-title">Medical Reports</span>
+                    <button class="upload-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        Upload
+                    </button>
+                </div>
+                <div class="reports-list">
+                    <div class="report-item">
+                        <div class="report-icon">PDF</div>
+                        <div class="report-info">
+                            <div class="report-name">Akbar_Ali-Spirometry_Report.pdf</div>
+                            <div class="report-meta">ARJUN SAJU • 30/10/2025</div>
+                        </div>
+                        <span class="report-status normal">Normal</span>
+                        <div class="report-actions">
+                            <button class="action-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                            <button class="action-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+                        </div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-icon">PDF</div>
+                        <div class="report-info">
+                            <div class="report-name">Akbar_Ali-ECG_Report.pdf</div>
+                            <div class="report-meta">ARJUN SAJU • 30/10/2025</div>
+                        </div>
+                        <span class="report-status abnormal">Abnormal</span>
+                        <div class="report-actions">
+                            <button class="action-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                            <button class="action-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+                        </div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-icon">PDF</div>
+                        <div class="report-info">
+                            <div class="report-name">Yasim_Mohammed-Lab_Reports.pdf</div>
+                            <div class="report-meta">ARJUN SAJU • 30/10/2025</div>
+                        </div>
+                        <span class="report-status abnormal">Abnormal</span>
+                        <div class="report-actions">
+                            <button class="action-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                            <button class="action-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+                        </div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-icon">PDF</div>
+                        <div class="report-info">
+                            <div class="report-name">Yasim_Mohammed-Xray_Report.pdf</div>
+                            <div class="report-meta">ARJUN SAJU • 30/10/2025</div>
+                        </div>
+                        <span class="report-status normal">Normal</span>
+                        <div class="report-actions">
+                            <button class="action-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                            <button class="action-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+              <!-- Consolidated Report -->
+                <div class="consolidated-report">
+                    <div class="consolidated-label">Consolidated Report</div>
+                    <div class="consolidated-item">
+                        <div class="report-icon">PDF</div>
+                        <div class="report-info">
+                            <div class="report-name">OMCOP123565-consolidated_report.pdf</div>
+                            <div class="report-meta">ARJUN SAJU • 04/12/2025 8:16 PM</div>
+                        </div>
+                        <div class="report-actions" style="opacity: 1;">
+                            <button class="action-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                            <button class="action-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+                        </div>
+                    </div>
+                </div>
+
+          
+
+                    <!-- Decision Section - Fit To Work / Unfit / Re Medical -->
+            <div class="decision-section animate-in">
+                <!-- Main Decision Options -->
+                <div class="decision-options">
+                    <div class="decision-option">
+                        <input type="radio" id="fit-to-work" name="decision" value="fit-to-work" checked onchange="toggleSubOptions()">
+                        <label for="fit-to-work">
+                            <span class="radio-circle"></span>
+                            Fit To Work
+                        </label>
+                    </div>
+                    <div class="decision-option">
+                        <input type="radio" id="unfit" name="decision" value="unfit" onchange="toggleSubOptions()">
+                        <label for="unfit">
+                            <span class="radio-circle"></span>
+                            Unfit
+                        </label>
+                    </div>
+                    <div class="decision-option">
+                        <input type="radio" id="re-medical" name="decision" value="re-medical" onchange="toggleSubOptions()">
+                        <label for="re-medical">
+                            <span class="radio-circle"></span>
+                            Re Medical
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Sub-options for Fit To Work -->
+                <div class="sub-options show" id="fit-sub-options">
+                    <div class="sub-options-grid">
+                        <div class="sub-option">
+                            <input type="checkbox" id="fit" checked>
+                            <label for="fit">Fit</label>
+                        </div>
+                        <div class="sub-option">
+                            <input type="checkbox" id="fit-food-handler">
+                            <label for="fit-food-handler">Fit To Work As Food Handler</label>
+                        </div>
+                        <div class="sub-option">
+                            <input type="checkbox" id="fit-offshore">
+                            <label for="fit-offshore">Fit To Work Offshore</label>
+                        </div>
+                        <div class="sub-option">
+                            <input type="checkbox" id="fit-onshore-remote">
+                            <label for="fit-onshore-remote">Fit To Work Onshore Remote Area</label>
+                        </div>
+                        <div class="sub-option">
+                            <input type="checkbox" id="fit-onshore-town">
+                            <label for="fit-onshore-town">Fit To Work Onshore Town Base Area</label>
+                        </div>
+                        <div class="sub-option">
+                            <input type="checkbox" id="fit-with-recommendation">
+                            <label for="fit-with-recommendation">Fit To Work With Recommendation</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Follow-up Section -->
+                <div class="followup-section">
+                    <div class="followup-row">
+                        <span class="followup-label">Follow-Up In:</span>
+                        <input type="text" class="followup-input" placeholder="">
+                        <select class="followup-select">
+                            <option value="months">Months</option>
+                            <option value="weeks">Weeks</option>
+                            <option value="days">Days</option>
+                        </select>
+                    </div>
+                    <div class="followup-row">
+                        <span class="followup-label">Follow-Up Reason:</span>
+                        <div class="reason-select">
+                            <span>Select follow-up reasons...</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="9 18 15 12 9 6"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="recommendations-section">
+                    <div class="recommendations-header">
+                        <span class="recommendations-label">Recommendations</span>
+                        <a href="#" class="saved-recommendations">Saved Recommendations</a>
+                    </div>
+                    <textarea class="recommendations-textarea" placeholder="Enter recommendations here..."></textarea>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="decision-actions">
+                    <button class="btn btn-secondary">View</button>
+                    <button class="btn btn-primary">Submit</button>
+                </div>
+            </div>
+
+               
+
+            <!-- <div class="bottom-spacer"></div> -->
+        </div>
+
+         <!-- Right Panel - PDF Viewer -->
+        <div class="right-panel">
+            <div class="right-panel-header">
+                <span class="right-panel-title">Document Preview</span>
+                <div class="panel-controls">
+                    <button class="panel-btn" onclick="openPdfInNewTab()" title="Open in new tab">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                            <polyline points="15 3 21 3 21 9"/>
+                            <line x1="10" y1="14" x2="21" y2="3"/>
+                        </svg>
+                    </button>
+                    <button class="panel-btn" onclick="downloadPdf()" title="Download">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                    </button>
+                    <button class="panel-btn" title="Close">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="pdf-viewer-container">
+                <!-- Replace this URL with your S3 PDF link -->
+                <iframe 
+                    id="pdf-viewer"
+                    src="ecg2.pdf"
+                    class="pdf-iframe"
+                    frameborder="0"
+                ></iframe>
+                
+                <!-- Fallback if PDF doesn't load -->
+                <div class="pdf-fallback" id="pdf-fallback" style="display: none;">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                    </svg>
+                    <p>Unable to display PDF</p>
+                    <button class="btn btn-secondary" onclick="openPdfInNewTab()">Open in New Tab</button>
+                </div>
+            </div>
+        </div>
+            <!-- <div class="right-panel-header">
+                <span class="right-panel-title">Pulmonary Function Test Results</span>
+                <div class="panel-controls">
+                    <button class="panel-btn">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="15 3 21 3 21 9"/>
+                            <polyline points="9 21 3 21 3 15"/>
+                            <line x1="21" y1="3" x2="14" y2="10"/>
+                            <line x1="3" y1="21" x2="10" y2="14"/>
+                        </svg>
+                    </button>
+                    <button class="panel-btn">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="pft-content">
+                <div class="pft-patient-info">
+                    <div class="pft-info-item">
+                        <span class="pft-info-label">Patient ID</span>
+                        <span class="pft-info-value">OMC392394</span>
+                    </div>
+                    <div class="pft-info-item">
+                        <span class="pft-info-label">Gender</span>
+                        <span class="pft-info-value">M</span>
+                    </div>
+                    <div class="pft-info-item">
+                        <span class="pft-info-label">Height</span>
+                        <span class="pft-info-value">163 cm</span>
+                    </div>
+                    <div class="pft-info-item">
+                        <span class="pft-info-label">Weight</span>
+                        <span class="pft-info-value">87 kg</span>
+                    </div>
+                    <div class="pft-info-item">
+                        <span class="pft-info-label">BMI</span>
+                        <span class="pft-info-value">32.74</span>
+                    </div>
+                    <div class="pft-info-item">
+                        <span class="pft-info-label">Smoke</span>
+                        <span class="pft-info-value">Non-smoker</span>
+                    </div>
+                </div>
+
+                <div class="pft-graph-placeholder">
+                    Flow-Volume & Volume-Time Graphs
+                </div>
+
+                <div class="pft-interpretation">
+                    <div class="pft-interpretation-label">Interpretation</div>
+                    <div class="pft-interpretation-value">Normal Spirometry</div>
+                </div>
+
+                <table class="pft-table">
+                    <thead>
+                        <tr>
+                            <th>Parameters</th>
+                            <th>LLN</th>
+                            <th>Pred</th>
+                            <th>PRE</th>
+                            <th>%Pred</th>
+                            <th>Z-Score</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>FVC</td>
+                            <td>3.20</td>
+                            <td>3.96</td>
+                            <td class="highlight">4.37</td>
+                            <td>110.36</td>
+                            <td>0.88</td>
+                        </tr>
+                        <tr>
+                            <td>FEV1</td>
+                            <td>2.61</td>
+                            <td>3.30</td>
+                            <td>3.20</td>
+                            <td>97.00</td>
+                            <td>-0.24</td>
+                        </tr>
+                        <tr>
+                            <td>FEV1/FVC</td>
+                            <td>73.49</td>
+                            <td>83.28</td>
+                            <td>73.20</td>
+                            <td>87.90</td>
+                            <td>-1.69</td>
+                        </tr>
+                        <tr>
+                            <td>FEV6</td>
+                            <td>3.20</td>
+                            <td>3.96</td>
+                            <td>4.37</td>
+                            <td>110.36</td>
+                            <td>0.88</td>
+                        </tr>
+                        <tr>
+                            <td>PEF</td>
+                            <td>4.62</td>
+                            <td>8.03</td>
+                            <td>4.00</td>
+                            <td>49.79</td>
+                            <td>-1.94</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div> -->
+        </div>
+    </div>
+
+    <!-- Submit Bar -->
+    <!-- <div class="submit-bar">
+        <div class="submit-info">
+            <span>Assigned to: <strong>ARJUN SAJU - 1128</strong></span>
+        </div>
+        <div class="submit-actions">
+            <button class="btn btn-secondary">View Insights</button>
+            <button class="btn btn-primary">Submit For Review</button>
+        </div>
+    </div> -->
+
+    <!-- Comment Modal -->
+    <div class="modal-overlay" id="comment-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <span class="modal-title">Add Internal Comment</span>
+                <button class="modal-close" onclick="closeCommentModal()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <label class="modal-label" for="comment-text">Comment</label>
+                <textarea 
+                    class="modal-textarea" 
+                    id="comment-text" 
+                    placeholder="Enter your comment here..."
+                ></textarea>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn modal-btn-secondary" onclick="closeCommentModal()">Cancel</button>
+                <button class="modal-btn modal-btn-primary" onclick="addComment()">Add Comment</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleCondition(cardId) {
+            const card = document.getElementById(cardId);
+            card.classList.toggle('expanded');
+        }
+
+        function toggleSection(el) {
+            el.classList.toggle('expanded');
+            const content = el.nextElementSibling;
+            if (content) content.classList.toggle('show');
+        }
+
+        function toggleCat(el) {
+            const content = el.nextElementSibling;
+            if (content && content.classList.contains('category-content')) {
+                content.classList.toggle('show');
+            }
+        }
+
+        function togglePdf(pdfId, button) {
+            const pdf = document.getElementById(pdfId);
+            const allPdfs = document.querySelectorAll('.pdf-viewer-inline');
+            const allButtons = document.querySelectorAll('.section-link');
+            
+            allPdfs.forEach(p => {
+                if (p.id !== pdfId) p.classList.remove('active');
+            });
+            allButtons.forEach(b => b.classList.remove('active'));
+            
+            if (pdf) {
+                pdf.classList.toggle('active');
+                if (pdf.classList.contains('active')) {
+                    button.classList.add('active');
+                }
+            }
+        }
+
+        function closePdf(pdfId) {
+            const pdf = document.getElementById(pdfId);
+            if (pdf) pdf.classList.remove('active');
+            document.querySelectorAll('.section-link').forEach(b => b.classList.remove('active'));
+        }
+
+        function showGuideline(section) {
+            alert('Opening guideline section: ' + section + '\n\nThis would open the PDF viewer or navigate to the specific guideline section.');
+        }
+
+        function toggleSubOptions() {
+            const fitToWork = document.getElementById('fit-to-work');
+            const subOptions = document.getElementById('fit-sub-options');
+            
+            if (fitToWork.checked) {
+                subOptions.classList.add('show');
+            } else {
+                subOptions.classList.remove('show');
+            }
+        }
+
+        // Comment Modal Functions
+        function openCommentModal() {
+            const modal = document.getElementById('comment-modal');
+            modal.classList.add('show');
+            document.getElementById('comment-text').focus();
+        }
+
+        function closeCommentModal() {
+            const modal = document.getElementById('comment-modal');
+            modal.classList.remove('show');
+            document.getElementById('comment-text').value = '';
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('comment-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeCommentModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeCommentModal();
+            }
+        });
+
+        // Add Comment Function
+        function addComment() {
+            const textarea = document.getElementById('comment-text');
+            const commentText = textarea.value.trim();
+            
+            if (!commentText) {
+                textarea.focus();
+                return;
+            }
+
+            const commentsList = document.getElementById('comments-list');
+            const noComments = document.getElementById('no-comments');
+            
+            // Hide "No comments" message
+            if (noComments) {
+                noComments.style.display = 'none';
+            }
+
+            // Create new comment element
+            const commentItem = document.createElement('div');
+            commentItem.className = 'comment-item';
+            
+            // Get current time
+            const now = new Date();
+            const timeString = now.toLocaleString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric',
+                hour: 'numeric',
+                minute: '2-digit',
+                hour12: true
+            });
+
+            commentItem.innerHTML = `
+                <div class="comment-avatar">AS</div>
+                <div class="comment-content">
+                    <div class="comment-header-row">
+                        <span class="comment-author">Arjun Saju</span>
+                        <span class="comment-time">${timeString}</span>
+                    </div>
+                    <p class="comment-text">${escapeHtml(commentText)}</p>
+                </div>
+            `;
+
+            // Add to list
+            commentsList.appendChild(commentItem);
+
+            // Close modal and clear textarea
+            closeCommentModal();
+        }
+
+        // Helper function to escape HTML
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // AI Model Functions (Placeholder for MVP)
+        function openMentalHealthModel() {
+            alert('Mental Health Assessment Model\n\nThis feature will open a comprehensive mental health assessment tool.\n\n(Coming in production version)');
+        }
+
+        function openCardiovascularModel() {
+            alert('Cardiovascular Risk Assessment Model\n\nThis feature will open a cardiovascular risk analysis tool.\n\n(Coming in production version)');
+        }
+
+        function openFraudDetectionModel() {
+            alert('Fraud Detection Model\n\nThis feature will open a fraud detection and verification tool.\n\n(Coming in production version)');
+        }
+    </script>
+</body>
+</html>
